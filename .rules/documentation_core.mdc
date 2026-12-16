@@ -1,0 +1,84 @@
+---
+description: Documentation audience, authoritative locations, accuracy, and freshness
+alwaysApply: true
+---
+
+# Documentation
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-02T19:54:54Z
+
+## Purpose and applicability
+
+Write for someone who did not attend the discussion: a future maintainer,
+the human returning to the project, or a portfolio reviewer.
+
+Explain purpose, important reasoning, assumptions, limitations, and relevant
+verification. Scale detail to the significance and ambiguity of the change.
+
+These rules govern project documentation. Coursework follows its applicable
+course instructions.
+
+## One authoritative home
+
+Put information where its reader would expect to find it:
+
+- READMEs: project or component orientation and practical entry points.
+- `docs/decisions/`: durable architectural decisions and their rationale.
+- `docs/research/`: investigations, evidence, conclusions, and limitations.
+- Existing task or sprint records: agreed scope, progress, and next actions.
+  New numbered bundles live under `docs/sprints/` and follow
+  [task_documents.mdc](task_documents.mdc); preserve existing records.
+  Deferred work and revisit triggers are recorded in
+  [docs/sprints/backlog.md](../docs/sprints/backlog.md).
+- Code documentation: local contracts and implementation reasoning, governed by
+  [coding_conventions.mdc](coding_conventions.mdc).
+
+Link to the authoritative explanation rather than maintaining duplicate copies.
+Use brief summaries where they help navigation.
+
+Do not automatically create several records for a small change or introduce
+a new tracking system when an existing location serves the purpose.
+
+## Accuracy and upkeep
+
+Update affected documentation as part of an agreed change.
+
+Distinguish implemented behavior, accepted direction, proposals, and unverified
+claims. Follow [research.mdc](research.mdc) for describing evidence.
+
+Keep current guidance clear while preserving historical context. Identify
+superseded material and link to its replacement where one exists.
+
+Documentation must not imply that an experiment, implementation, verification,
+or human review occurred when it did not.
+
+## Vintage and freshness
+
+Include visible `Created` and `Last updated` timestamps in maintained project
+documents. `Created` records the document's original vintage and remains unchanged;
+`Last updated` records its most recent substantive content change.
+
+Use UTC timestamps under [dates_and_times.mdc](dates_and_times.mdc).
+Place them near the title or in existing document metadata; do not add a second
+metadata system solely for this purpose.
+
+Typo corrections and formatting-only edits do not advance `Last updated`.
+
+A last-updated timestamp records an edit, not comprehensive revalidation.
+State the scope or date of verification separately when that distinction matters.
+
+Do not invent historical timestamps. If an existing document's creation time
+cannot be established from reliable history, explicitly mark it as unknown
+pending clarification rather than presenting a guessed timestamp.
+
+Add this metadata when creating or substantively maintaining documents.
+A repository-wide backfill is a separately scoped task.
+
+## Related rules
+
+Follow [coauthoring_protocol.mdc](coauthoring_protocol.mdc) for task records,
+review, and ownership.
+
+Detailed decision, debrief, review, commit, and changelog practices belong in their
+respective documentation rules. Link to those practices instead of repeating them.

@@ -1,0 +1,123 @@
+---
+description: Introducing, managing, and explaining project dependencies
+alwaysApply: false
+---
+
+# Dependencies
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-03T16:46:50Z
+
+## Purpose and applicability
+
+Govern when dependencies are introduced and how they are managed.
+The dependency set is expected to evolve with the project.
+
+Keep actual package declarations and versions in the appropriate manifests
+and tool configuration, rather than maintaining a duplicate inventory here.
+
+This rule covers project libraries, development tools, native prerequisites,
+database extensions, and environments. Coursework follows its applicable
+course instructions.
+
+## When to introduce a dependency
+
+Introduce a dependency to satisfy an identified requirement in an agreed task.
+First consider the standard library, existing project capabilities, and suitable
+existing tools.
+
+Prefer a maintained dependency when it avoids unnecessary custom implementation.
+Neither avoiding dependencies at all costs nor adopting a broad framework for
+one small capability is a project goal.
+
+Explain the dependency's utility and relevant trade-offs before adoption.
+Keep the explanation proportional to the decision:
+
+- Routine choices need a brief rationale in the existing task record.
+- Consequential architectural or maintenance choices belong in a decision record.
+
+Do not require a separate document for every package or every transitive dependency.
+
+## Tool responsibilities
+
+- Use root-level `mise.toml` for shared development-tool versions and configuration.
+- Use uv for Python dependency and environment management.
+- Use Cargo for Rust package dependencies.
+- Use Swift Package Manager for Swift package dependencies where applicable.
+- Manage SQL-related dependencies through the selected engine, extension mechanism,
+  or host-language package manager.
+
+Mise complements language package managers; it does not replace their manifests
+and dependency resolution.
+
+Use the relevant component's configuration. A monorepo does not automatically
+require one shared environment or workspace for every component.
+
+Introduce another package manager or environment system only for a demonstrated
+need, with its purpose and costs explained first.
+
+## Selection and installation
+
+Selecting a dependency and installing it are separate decisions.
+They may be authorized together within an agreed task.
+
+Before installation, establish:
+
+- What is needed and why.
+- Where tools, packages, environments, and caches will be installed.
+- Expected download, disk, and build costs, including significant transitive
+  dependencies and uncertainty.
+- Any changes to shared tools, system configuration, or existing environments.
+
+Use available metadata or a bounded inspection to clarify unknown costs.
+Do not present estimates as guarantees.
+
+Do not create another environment, install a broad optional package collection,
+or change system tools merely to complete an otherwise small task.
+Explain the need and agree on that scope first.
+
+Existing authorization remains sufficient when it already covers the proposed
+installation and its effects. Do not request the same authorization twice.
+
+Keep setup storage proportionate: reuse suitable caches, select needed features,
+and avoid redundant environments, duplicate build trees, or unnecessary generated
+data. For the current local Rust engine setup, retain the agreed 12 GiB free-disk
+starting allowance and the task's cache/build limits. This is disk space, not RAM;
+do not treat extra available space as a reason to expand the task or its budgets.
+Retained evidence and existing artifacts still require agreement before cleanup.
+
+If the resolved dependency set or installation costs materially exceed the agreed
+scope, pause the affected work and discuss options before continuing.
+
+## Versions and reproducibility
+
+Follow normal ecosystem conventions for version constraints and lockfiles.
+Do not require exact pins everywhere.
+
+Use the package manager to maintain resolved dependency records where applicable.
+Keep manifests and relevant lockfiles consistent within the same change.
+
+Document exceptional constraints, overrides, or source revisions when their
+reason would otherwise be unclear.
+
+Scope updates to the agreed task. Avoid unrelated upgrades, lockfile churn,
+and changes to shared tool versions as incidental cleanup.
+
+## Dependency scope and verification
+
+Declare dependencies in the component that needs them.
+Distinguish runtime, development, build, and optional dependencies using the
+ecosystem's normal mechanisms.
+
+Consider relevant compatibility, licensing, maintenance, and native prerequisites
+before adoption. Discuss significant concerns rather than adding a universal
+review checklist for every package.
+
+Use appropriate checks to verify the capability needed by the task.
+Report what was verified and any remaining limitations.
+
+An installed package is not evidence that its integration works.
+An experimental dependency is not automatically a production dependency.
+
+Follow [coauthoring_protocol.mdc](coauthoring_protocol.mdc) for implementation
+ownership, bounded delegation, and scope changes.

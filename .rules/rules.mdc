@@ -1,0 +1,72 @@
+---
+description: Spatial System rule index and applicability
+alwaysApply: true
+---
+
+# Project rules index
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-09T19:39:23Z
+
+Use this index to select guidance for the current task.
+Read the baseline rules, then the relevant topic-specific rules before acting.
+Follow each document's stated applicability.
+
+The root [AGENTS.md](../AGENTS.md) provides entry and discovery instructions.
+
+## Baseline guidance
+
+| Rule | Responsibility |
+|---|---|
+| [coauthoring_protocol.mdc](coauthoring_protocol.mdc) | Ownership, bounded assignments, assistance, agent tools, and handoffs. |
+| [architecture.mdc](architecture.mdc) | Project direction, component boundaries, coursework, and noncanonical material. |
+| [security.mdc](security.mdc) | Shared security principles, secrets, trust, and permissions. |
+| [documentation_core.mdc](documentation_core.mdc) | Documentation audience, authoritative locations, accuracy, and freshness. |
+
+## Implementation and investigation
+
+| Rule | Read when working on |
+|---|---|
+| [research.mdc](research.mdc) | Investigations, evidence, and research conclusions. |
+| [dependencies.mdc](dependencies.mdc) | Package selection, installations, environments, and tool changes. |
+| [coding_conventions.mdc](coding_conventions.mdc) | Project code and language-specific conventions. |
+| [testing.mdc](testing.mdc) | Tests, fixtures, verification, and result reporting. |
+| [logging_and_errors.mdc](logging_and_errors.mdc) | Output, diagnostics, failure handling, and log privacy. |
+| [pipeline_io.mdc](pipeline_io.mdc) | Data stages, provenance, storage, preservation, and Git exclusion. |
+| [dates_and_times.mdc](dates_and_times.mdc) | Dates, timestamps, source time interpretation, and durations. |
+
+## Specialized security
+
+| Rule | Read when working on |
+|---|---|
+| [secure_sql.mdc](secure_sql.mdc) | Query construction, submitted SQL, execution access, and resource controls. |
+| [secure_python_sinks.mdc](secure_python_sinks.mdc) | Python subprocesses, parsing, deserialization, and filesystem access. |
+| [secure_input_and_crypto.mdc](secure_input_and_crypto.mdc) | Input handling, network destinations and budgets, and cryptographic operations. |
+
+## Documentation practices
+
+| Rule | Read when working on |
+|---|---|
+| [task_documents.mdc](task_documents.mdc) | Sprint bundles under docs/sprints/, human implementation preparation, task/lesson format, review gates, retrospectives, and teaching walkthroughs after waived attempts. |
+| [documentation_decisions.mdc](documentation_decisions.mdc) | ADRs, assumptions, invariants, commit references, and supersession. |
+| [documentation_debrief.mdc](documentation_debrief.mdc) | Preserving reasoning at substantive checkpoints. |
+| [documentation_review.mdc](documentation_review.mdc) | Active human review, understanding, and acceptance. |
+| [documentation_commits.mdc](documentation_commits.mdc) | One branch per sprint bundle from main, integration approval, commit messages, and Git authorization. |
+| [changelog.mdc](changelog.mdc) | Meaningful project change-history entries. |
+
+## Applicability and evolution
+
+The index and baseline rules use `alwaysApply: true`. Topic rules use
+`alwaysApply: false` with a description to identify their relevance. These are
+integration hints, not permission to disregard applicable rules. Root AGENTS.md
+requires agents to read and follow them explicitly; the custom `.rules/` directory
+is not assumed to be discovered automatically.
+
+Language-specific sections apply to the relevant language and capability.
+Do not introduce tooling or infrastructure merely because a rule describes it.
+
+Coursework follows its applicable course instructions, as routed by the root
+AGENTS.md. Project rules do not replace course teaching workflows.
+
+Keep this index synchronized with the rule files.
+Detailed requirements belong in their authoritative documents, not this index.

@@ -1,0 +1,170 @@
+---
+description: Proportionate verification across languages and project components
+alwaysApply: false
+---
+
+# Testing
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-09T22:58:30Z
+
+## Purpose and applicability
+
+Use tests to establish confidence in behavior and catch meaningful regressions.
+Keep verification understandable, maintainable, and proportional to the change.
+
+These rules govern project implementation. Coursework follows its applicable
+course instructions.
+
+## When to add tests
+
+Add focused tests for new non-trivial behavior, important failure paths,
+and bug regressions. Extend existing tests when they already cover the relevant
+responsibility.
+
+Test observable behavior and contracts rather than internal implementation details.
+Avoid tests that merely repeat the implementation without independently checking
+its result.
+
+Documentation, formatting, and obvious low-impact changes can use appropriate
+inspection instead of new automated tests.
+
+Choose meaningful cases rather than pursuing an arbitrary coverage percentage.
+
+## Test scope and cost
+
+Use the smallest test scope that establishes the behavior in question:
+
+- Unit or component tests check focused behavior.
+- Integration tests check cooperation across real component boundaries.
+- System or end-to-end tests check broader application workflows.
+- Smoke tests briefly check that essential functionality works.
+
+Test scope and resource cost are separate concerns. A small integration test
+can belong in routine verification.
+
+Keep routine tests fast and deterministic. Clearly identify checks requiring
+network access, substantial datasets, special hardware, credentials, or expensive
+execution. Include them deliberately within the agreed task.
+
+Use small fixtures, temporary resources, and fakes where appropriate.
+Do not substitute mocked behavior for verification of a real integration
+when that integration is what changed.
+
+## How much verification
+
+Run relevant existing and new checks for the affected behavior.
+Broaden verification when shared interfaces, integration changes, failures,
+or unresolved concerns justify it.
+
+Do not rerun unrelated suites or expensive checks without a reason.
+Benchmark when performance is relevant to the task or claim; ordinary changes
+do not require benchmarking.
+
+Use existing component tooling. New tools, environments, or material resource
+costs follow [dependencies.mdc](dependencies.mdc).
+
+## Expected results and domain correctness
+
+Give expected results a clear basis: a documented contract, hand-calculated
+example, independently reasoned invariant, or suitable reference implementation.
+
+Do not generate expected results from the implementation under test and treat
+agreement as independent confirmation.
+
+Select edge cases relevant to the behavior. For geospatial work, these may include:
+
+- Empty inputs, duplicates, and points on or outside selection boundaries.
+- CRS, axis order, coordinate units, and scale/offset.
+- Invalid or unsupported inputs.
+- Numerical precision, tolerances, and aggregate semantics.
+
+Explain numerical tolerances where needed. Distinguish exact assertions from
+approximate comparisons.
+
+Use small, inspectable fixtures where possible. Follow
+[pipeline_io.mdc](pipeline_io.mdc) for fixture generation, locations, provenance,
+retention, and exclusion of dataset files from Git.
+That rule permits explicitly approved synthetic fixtures in Git; tests must not
+assume that calling data synthetic or using it locally establishes that approval.
+
+## Rust
+
+Use Cargo's established test workflow for the affected package or workspace.
+
+For new or substantially revised modules, prefer unit tests in a child module
+file: production code in `src/reader.rs`, for example, and its unit tests in
+`src/reader/tests.rs`. Declare the child at the bottom of the production module:
+
+```rust
+#[cfg(test)]
+mod tests;
+```
+
+The child file may use `use super::*;` to access the parent module's private
+items. These remain unit tests; moving them does not require making helpers
+public. Tiny scaffold tests may remain inline. Apply this preference within
+agreed work rather than migrating unrelated existing modules automatically.
+
+Use the package's top-level `tests/` directory for integration tests that exercise
+the public API as separate crates. Choose that boundary for the behavior being
+verified, not merely to shorten a source file. Include child test files in scoped
+formatting and update affected navigation or teaching references when moving tests.
+
+Test expected errors as well as successful results where relevant.
+Compilation alone does not establish algorithmic or geospatial correctness.
+
+## Python
+
+Use the component's established test framework and environment.
+Keep tests independent of execution order and avoid requiring a global Python
+installation or incidental local files.
+
+Introduce a framework only when the component needs one; do not impose a
+repository-wide choice in advance.
+
+## Swift
+
+Use the component's established Swift or Xcode test workflow.
+Keep core behavior testable without requiring a user interface or device
+when those are not part of the behavior being checked.
+
+Identify simulator, device, platform, or hardware requirements for checks
+that genuinely depend on them.
+
+## SQL
+
+Test against the intended engine and dialect using small, known datasets.
+Assert result values, schema, and error behavior where relevant.
+
+Include null, empty-result, duplicate, filtering, and aggregation cases
+as the query contract requires. Assert row order only when it is defined.
+
+## Reporting and ownership
+
+Report the checks actually run, their outcomes, and relevant limitations.
+Distinguish passed, failed, skipped, and not run checks.
+
+In the existing task record, retain the actual commands or manual steps,
+execution date, relevant environment/tool versions, and results needed to assess
+the claim. For manual or UI checks, identify expected and observed behavior.
+Include test counts and links to retained safe reports where available; do not
+introduce a recorder or reporting framework solely to populate these fields.
+
+Identify the tested revision and relevant uncommitted changes when they matter
+for reproducibility. A commit hash alone does not describe a dirty working tree.
+Success on one platform does not establish results on another platform; record
+those checks separately. Preserve relevant failed results and their resolution,
+and do not reconstruct missing historical evidence as though it was observed.
+
+Investigate failures rather than weakening assertions or changing expected
+results merely to obtain a pass.
+
+Tests, fixtures, and acceptance criteria remain subject to the human-first
+implementation and review process in
+[coauthoring_protocol.mdc](coauthoring_protocol.mdc).
+
+## Evolution
+
+Expand testing conventions as implemented capabilities and recurring needs
+justify them. Do not build a testing framework for hypothetical future features.

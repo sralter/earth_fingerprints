@@ -1,0 +1,249 @@
+---
+description: Sprint bundles, task/lesson structure, review gates, and retrospective evidence
+alwaysApply: false
+---
+
+# Task documents and sprint bundles
+
+Created: 2026-12-02T18:30:09Z
+Last updated: 2026-12-09T19:39:23Z
+
+## Ownership and applicability
+
+This rule owns the structure of new project sprint bundles and task records.
+Implementation ownership, authorization, and the three collaboration phases remain
+governed by [coauthoring_protocol.mdc](coauthoring_protocol.mdc). Human implementation
+is the default; explicit delegation permits agent implementation within that task.
+Coursework follows its own applicable AGENTS.md and syllabus.
+
+Adapted from the supplied `sra/task_documents.mdc` on 2026-12-02. The supplied rules
+are reference material from another project, not an additional source of active
+policy. Their Census requirements, paths, tooling, protected-document policy, and
+integration branch do not apply here.
+
+Use this format for new bundles starting with sprint 002. Preserve the existing
+Sprint 1 record, its identifiers, and historical evidence; do not reformat it under
+this rule. This rule does not authorize creating the proposed future bundles.
+
+## Location and identity
+
+Use `docs/sprints/<three-digit sequence>_<snake_case_name>/`, a `README.md` overview,
+and `<bundle-number><lowercase-letter>_<snake_case_name>.md` task files. Use the
+next unused sprint sequence; preserve assigned numbers and letters in revisions.
+Keep full zero-padded IDs in headings, filenames, dependencies, and handoff labels.
+For example, title `002a_contract_review.md` as `Lesson 002a — Contract review`.
+
+Use the existing sprint plan and [backlog](../docs/sprints/backlog.md) for parent scope
+and revisit triggers. Do not introduce another tracker. When a bundle is scoped,
+include a narrow ignore exception for its intended documents if necessary;
+`docs/sprints/*` is currently ignored except for named existing records. Do not broadly
+expose local artifacts or force-add ignored files as a shortcut.
+
+Draft the full ordered bundle before its implementation. Drafting does not
+authorize implementation. Revise future tasks as accepted findings change, keeping
+historical execution evidence intact. Do not create operational packages as
+planning scaffolding.
+
+Use one feature branch per sprint bundle across planning and every lesson, under
+[the Git workflow](documentation_commits.mdc#working-branches). Keep it through
+implementation and review; merge to `main` after applicable checks pass and the
+human explicitly approves integration. Record any explicitly agreed branch
+transition in the overview and affected lesson metadata.
+
+## Bundle README structure
+
+Use this order, scaling detail to the work:
+
+1. Title, Created/Last updated timestamps, and compact metadata: sprint, workstream
+   or parent, tier, phase/status, design references, working branch and merge target.
+2. North star and links to authoritative specifications, decisions, and affected code.
+3. Why the workstream exists: observable outcome, inspected baseline, and any agreed
+   schedule. Do not invent deadlines or arbitrary day estimates.
+4. Sequencing table: hard dependencies, recommended order, and reasons. Parallel
+   sequencing does not authorize agent delegation or bypass reviews.
+5. Lesson index table: ID, topic, linked file, tier, and status.
+6. Workstream-wide exclusions and sibling work ownership where relevant.
+7. Handoff labels and the evidence each label establishes.
+8. Known gaps, evidence links, and next review action.
+
+Tiers describe scope, not permission: A = contract or multiple boundaries;
+B = bounded component; C = small isolated change. Explain substantial exceptions.
+Distinguish small-fixture verification, representative trials, implementation,
+checks passed, and human acceptance.
+
+## Task/lesson structure
+
+Use one shared assignment, execution, and review record for the human or agent.
+The example below is a template, not an assignment or evidence of accepted work.
+Replace placeholders with actual context; omit metadata that has no relevance.
+
+```markdown
+# Lesson 002a — Concrete outcome
+
+Created: <UTC timestamp>
+Last updated: 2026-12-09T19:39:23Z
+
+> **Sprint:** 002 · **Workstream:** [Bundle](README.md) · **Tier:** B
+> **Phase:** 1 — assignment · **Handoff:** “Lesson 002a ready”
+
+**Requires:** Prior accepted tasks and relevant input prerequisites.
+**Blocks:** Dependent tasks; distinguish hard gates from recommended order.
+**Parent record:** Links to overview and existing plan.
+**Reference:** Authoritative design/decision records and inspected code.
+**Working branch / merge target:** Actual branch and intended target.
+**Ownership:** Human responsibilities and explicitly delegated agent work.
+
+## Objective
+Concrete change and expected behavior.
+
+**Done when:** Short numbered list of observable outcomes.
+
+## Why this lesson exists
+Concept, current flow, and concrete reason for the change.
+
+## Context walkthrough — what exists
+Relevant implementation and status; use a compact table if helpful.
+
+## Approach and alternatives
+Smallest complete approach, material tradeoffs, and unresolved decisions.
+
+## Sketches
+Signatures, data shapes, or test intent; label proposals and unknowns.
+
+## Subtasks (Phase 2 checklist)
+Numbered table of changes, callers, tests, and documentation.
+
+## Acceptance criteria
+Numbered table of behavior, failure cases, and appropriate verification.
+
+## Out of scope
+Specific exclusions and sibling owners where relevant.
+
+## Assumptions
+Accepted decisions versus proposals, input provenance, and limitations.
+
+**Label:** **Lesson 002a ready** — define exactly what this establishes.
+**Status / next action:** Actual progress and the human review needed.
+
+## Lesson 002a retrospective (Phase 3 — review)
+**Not started.**
+```
+
+Include the core sections above. Context, alternatives, and sketches may be brief
+for small tasks; state when a sketch is unnecessary. Sketches show contracts and
+intent, not production implementations pasted into a planning document. Add open
+decision or sibling-work tables only when useful. Do not copy example-specific
+dependencies, commands, branches, or approvals into a new assignment.
+
+Phase 1 is assignment/design, Phase 2 is authorized execution, and Phase 3 is
+verification and review. No compulsory human solo attempt is added. Respect
+existing session authorization; record it without repeatedly requesting it.
+
+## Preparation for a human implementation attempt
+
+Write the assignment so a human can begin and progress with repository/source
+references, without needing the agent to invent the missing implementation plan.
+Scale detail to unfamiliarity and ambiguity; do not replace meaningful guidance
+with repeated generic checklists. Include, where relevant:
+
+- A reading path to actual functions/types/configuration, what each contributes,
+  and which expected prerequisite files do not exist yet.
+- Concepts needed to understand representation, ownership/borrowing, control flow,
+  errors and async boundaries, explained in the context of this task.
+- A concrete recommended approach and alternatives with consequences, clearly
+  separating accepted contracts from proposals and source feasibility from runtime
+  evidence. Pin/recheck third-party APIs rather than promising an untested sketch.
+- Small partial sketches or pseudocode that expose the difficult decisions without
+  completing the assigned solution for the human.
+- A staged implementation route with independently reasoned examples, expected
+  observations, failure cases and a clear stopping point.
+- Progressive hints and common failure clues so assistance can remain assistance.
+
+Put shared contracts/fixtures in one authoritative home and link them. Future
+conditional bundles must name their unresolved entry gates; do not compensate for
+unknown feasibility by fabricating concrete implementation facts. A human attempt
+is optional; explicit agent delegation remains available under co-authoring. The
+post-delegation teaching companion below supplements this preparation rather than
+substituting for it. These project instructions do not change coursework rules.
+
+## Review and handoff
+
+Update the task status, actual verification, consequential decisions, and bundle
+index at each phase boundary. Human review and explicit acceptance of a task are
+required before implementing dependent tasks. Passing tests, silence, a ready
+label, or approval of a bundle plan do not replace task-level acceptance.
+
+Define each ready label in terms of its actual evidence; drafting a label does
+not grant it. Acceptance does not authorize commits, pushes, merges, or additional
+roadmap implementation. Follow [documentation_review.mdc](documentation_review.mdc)
+and the co-authoring checkpoint process.
+
+## Retrospective evidence
+
+Start the final retrospective as `Not started`. Complete the execution/verification
+portion before presenting implemented work for review, mark human review pending,
+and update after fixes or explicit acceptance. Assessment tasks record inspection
+evidence rather than invented runtime checks.
+
+Use relevant subsections, proportionate to the task:
+
+- Summary: actual outcome, affected artifacts, and what changed and why.
+- Human attempt / agent assistance or implementation: only events that occurred;
+  do not invent a human attempt or misattribute agent work.
+- Acceptance rubric: criterion, actual result, and supporting evidence.
+- Teaching notes: consequential reasoning or a concrete lesson/tradeoff.
+- Verification: actual commands or manual checks, dates, environment, provenance,
+  revision/dirty-state context, results, and safe report links under
+  [testing.mdc](testing.mdc). Preserve relevant failures, resolutions, and unrun
+  checks with their reasons; never reconstruct unavailable historical evidence.
+- Gaps and next: limitations, review pending or explicit acceptance, and the next
+  task/owner. Keep implementation, checks, and acceptance distinct.
+
+Keep sensitive contents out under [security.mdc](security.mdc); fixture storage
+and any Git exception follow [pipeline_io.mdc](pipeline_io.mdc). Link authoritative
+reasoning rather than duplicating it. A separate debrief or changelog entry is not
+required for every edit; apply [documentation_debrief.mdc](documentation_debrief.mdc)
+and [changelog.mdc](changelog.mdc) at meaningful checkpoints.
+
+## Teaching walkthrough after a waived human attempt
+
+When the human waives their implementation attempt and delegates a task to the
+agent, deliver an in-depth teaching companion alongside the completed task:
+`<task-id>_walkthrough.md` in the same bundle. Link it from the task retrospective
+and bundle overview. It shares the task identity and branch; it is not another
+assignment. Include it in the scoped document ignore exceptions when needed.
+Do not create empty walkthroughs before execution. Apply this to the current
+delegated task and future work; unrelated historical backfills need their own scope.
+
+Write as a teacher for the human's current experience, not as a terse change log.
+For a Rust beginner, explain unfamiliar syntax, types, ownership/borrowing, error
+handling, and async/runtime behavior as they actually occur in the code. Include:
+
+- Purpose, the original problem, and the observable before/after outcome.
+- A map of relevant files and the input-to-output/control flow.
+- Small, accurate code excerpts with explanations of types, syntax, and behavior;
+  label omissions and conceptual sketches. Link the authoritative source files.
+- Computer-science concepts behind the implementation: representation,
+  abstraction boundaries, algorithms, complexity/resources where established,
+  invariants, and meaningful tradeoffs. Explain why suitable existing machinery
+  was reused and where custom code begins.
+- A worked example with independently derived results, relevant edge/failure
+  cases, and how actual tests support the contract.
+- What remains unimplemented or unverified, known warnings, and the difference
+  between successful checks and human understanding/acceptance.
+- Safe reading/inspection commands or optional exercises where useful; identify
+  commands that build, download, write files, or incur costs. Reflection prompts
+  are optional, not an additional examination or permission gate.
+
+For assessment-only tasks, teach the decisions, evidence, alternatives, and
+remaining uncertainty; do not invent implementation or runtime results. Scale
+depth to the task while preserving the requested educational value.
+
+Include normal freshness metadata, the source revision/dirty-state context, and
+verification vintage. Cite primary documentation for general technical claims;
+ground project-specific claims in inspected source and actual evidence. If code
+changes during review, update affected explanations/excerpts or mark their scope.
+The walkthrough is the authoritative teaching narrative; the task retrospective
+remains the concise execution/acceptance evidence record. Link rather than copying
+full logs or maintaining competing explanations in multiple records. Do not claim
+that delivery of the walkthrough establishes human understanding or acceptance.

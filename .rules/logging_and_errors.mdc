@@ -1,0 +1,163 @@
+---
+description: Clear results, actionable diagnostics, explicit failures, and private logs
+alwaysApply: false
+---
+
+# Logging and errors
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-11-10T15:55:25Z
+
+## Purpose and applicability
+
+Make application behavior understandable without excessive output.
+Distinguish successful results, empty results, partial completion, and failure.
+
+These rules govern project implementation. Coursework follows its applicable
+course instructions.
+
+## Results and diagnostics
+
+Keep result data separate from diagnostics.
+
+Normal output is appropriate for CLI results and small scripts. Use logging
+for diagnostic messages where levels, context, or configurable verbosity help.
+
+Do not mix progress messages or logs into machine-readable result streams.
+Use a separate diagnostic channel or defined response metadata.
+
+Libraries return results and errors through their interfaces. They may emit
+appropriate diagnostic events, but must not configure application-wide logging
+or print unsolicited status messages.
+
+Configure logging at the application entry point or equivalent lifecycle boundary.
+
+## Completion and empty results
+
+Make successful completion visible at the application boundary.
+
+A valid query returning zero rows must explicitly indicate successful execution
+with zero rows in the CLI, interface, or response metadata. Do not leave the user
+to infer whether execution succeeded, failed, or never ran.
+
+Preserve query semantics. Do not insert explanatory rows into a result set or
+confuse a zero-valued aggregate with a query returning no rows.
+
+Treat partial results as partial. If an operation cannot establish completeness,
+report that limitation explicitly rather than presenting a complete result.
+
+## Errors and recovery
+
+Handle errors where meaningful recovery is possible; otherwise propagate them
+to the responsible caller.
+
+Preserve useful context and underlying causes when adding an explanation.
+Describe the failed operation and relevant safe identifiers.
+
+Do not silently skip invalid data, swallow failures, or substitute defaults that
+make a failed operation appear successful.
+
+If skipping or partial processing is an agreed feature, make its behavior and
+effect on completeness visible to the caller.
+
+Avoid logging the same propagated error at every layer. Report it at the boundary
+responsible for handling or presenting it, with enough context to diagnose it.
+
+Use bounded retries only where retrying is appropriate and safe. Make exhausted
+retries visible. Do not introduce automatic retries that can duplicate side effects.
+
+## Logging content and volume
+
+Use consistent severity levels:
+
+- Debug: detailed troubleshooting information.
+- Info: useful lifecycle events and completion summaries.
+- Warning: unexpected conditions requiring attention, including degraded operation.
+- Error: failed operations requiring handling or intervention.
+
+Keep routine output concise. Avoid per-point or per-row logging by default.
+Summarize repeated events where individual messages would obscure useful information.
+
+Include relevant context such as the operation, component, safe resource identifier,
+and counts. Add timings or correlation identifiers when they serve a concrete need.
+
+Debug logging must follow the same privacy rules as other levels.
+
+## Privacy and sensitive information
+
+Use common sense when composing messages: do not include secrets, credentials,
+tokens, or unnecessary personally identifiable information in the first place.
+An automatic scrubber does not make logging a password or dumping a record acceptable.
+
+Prefer selected safe fields and identifiers over dumping records, request bodies,
+query parameters, environment variables, or complete configuration objects.
+
+Scrub or omit sensitive values in messages, exception details, URLs, and diagnostic
+payloads before they reach logs. Do not assume third-party error messages are safe.
+
+Plan for a centralized logging scrubber that automatically checks and redacts
+sensitive information before messages reach configured output destinations.
+Treat this as an additional safeguard with known detection limits, not a guarantee
+that every form of PII will be detected. Scope its implementation separately and
+verify it with synthetic sensitive values, including exception and debug output.
+
+Follow [security.mdc](security.mdc) for protected-value storage and isolation.
+The planned scrubber provides log redaction; it does not establish a secret-access
+boundary.
+
+Avoid logging raw point records, exact locations, or source paths when they could
+identify people or expose sensitive information.
+
+Apply privacy controls to diagnostics without silently changing legitimate query
+results or source data. Data-access and output policies are separate concerns.
+
+## Language-specific guidance
+
+### Rust
+
+Return expected failures through explicit error results.
+Use console output for intentional application output and a suitable logging
+facility for configurable diagnostics.
+
+Follow [coding_conventions.mdc](coding_conventions.mdc) for Rust error-handling
+conventions.
+
+### Python
+
+Use the standard logging module unless the component has an agreed alternative.
+Configure handlers and verbosity at the application boundary.
+
+Catch exceptions that can be handled meaningfully. Avoid broad catches that hide
+failures, and preserve causes when translating exceptions.
+
+### Swift
+
+Use Swift's error-handling mechanisms for recoverable failures and the component's
+chosen logging facilities for diagnostics.
+
+Follow [coding_conventions.mdc](coding_conventions.mdc) for Swift optional-value
+and error-handling conventions.
+
+### SQL
+
+Let the executing engine and host application report query status and failures.
+Preserve the distinction between empty results, null values, and execution errors.
+
+Keep raw query text and parameter values out of routine logs when they may expose
+sensitive information. Prefer a safe operation or query identifier.
+
+## Logging framework evolution
+
+A robust logging framework may be introduced when project needs justify it.
+Explain the required capabilities and choose a coherent approach for the affected
+components.
+
+Do not require every language to use the same library. Agree on shared conventions
+where components interact.
+
+Add structured events, tracing, metrics, persistent logs, or retention configuration
+as scoped capabilities rather than speculative infrastructure.
+
+Follow [dependencies.mdc](dependencies.mdc) for tool adoption and
+[coauthoring_protocol.mdc](coauthoring_protocol.mdc) for implementation ownership
+and scope.

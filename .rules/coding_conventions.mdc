@@ -1,0 +1,130 @@
+---
+description: Shared coding principles and language-specific conventions
+alwaysApply: false
+---
+
+# Coding conventions
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-09T22:58:30Z
+
+## Purpose and applicability
+
+Write professional, maintainable code that the human can understand, explain,
+and defend. Prefer clear, idiomatic solutions with complexity proportional
+to the task.
+
+These conventions govern project implementation. Coursework follows its
+applicable course instructions.
+
+## Readability and understanding
+
+Use descriptive names and explicit data flow. Prefer straightforward control
+flow over clever shorthand or unnecessary verbosity.
+
+Explain unfamiliar constructs and consequential implementation choices during
+assignments and reviews. Do not assume that compiling code demonstrates human
+understanding.
+
+Follow established project patterns where they remain appropriate. Discuss
+material departures rather than introducing competing conventions silently.
+
+## Responsibilities and reuse
+
+Give functions and modules a single coherent responsibility.
+Split them when distinct concerns or difficult-to-follow behavior justify it,
+rather than enforcing a fixed line-count limit.
+
+Follow DRY: avoid duplicating knowledge, business rules, and behavior that should
+have one authoritative implementation. Reuse suitable existing functions and
+components.
+
+Extract shared code when the common responsibility is clear. Similar-looking
+code alone does not justify an abstraction that couples unrelated behavior.
+
+Use named constants for meaningful contracts, shared values, and non-obvious
+quantities. Keep straightforward local values close to their use.
+
+Prefer explicit inputs and outputs. Avoid hidden mutable state and unnecessary
+coupling between components.
+
+## Documentation and comments
+
+Document public API contracts and non-obvious module responsibilities.
+Include relevant assumptions, units, coordinate meaning, ownership, side effects,
+and failure behavior where callers or maintainers need them.
+
+Use the language's normal documentation conventions. Add examples when they
+clarify correct use.
+
+Comments explain reasoning, constraints, or non-obvious behavior that the code
+cannot express clearly. Keep them accurate as the implementation changes.
+
+Do not require a docstring on every obvious helper or impose a fixed set of
+documentation headings on every definition.
+
+## Formatting and tooling
+
+Follow existing component formatter and linter configuration.
+Use ecosystem conventions where the project has not established a preference.
+
+Keep formatting changes focused on the agreed work. Avoid unrelated repository
+reformatting.
+
+Agree on new tooling when a component needs it, following
+[dependencies.mdc](dependencies.mdc). This rule does not authorize installations.
+
+## Rust
+
+- Follow idiomatic Rust naming, visibility, and module conventions.
+- Keep production modules focused on coherent responsibilities, without a fixed
+  line-count limit. Use the child-file unit-test layout in
+  [testing.mdc](testing.mdc#rust) to keep substantial test suites separate from
+  production code.
+- Keep implementation details private unless callers need them.
+- Make ownership and borrowing understandable; introduce cloning or shared
+  ownership for a reason rather than to bypass an unexplained design problem.
+- Use explicit error handling for expected failures. Do not use panic or
+  unchecked assumptions as a substitute for handling fallible external inputs.
+- Document public contracts with Rust documentation comments where needed.
+
+## Python
+
+- Follow idiomatic Python naming and package imports; avoid ad hoc import-path
+  manipulation as a substitute for a coherent package layout.
+- Use type hints for public interfaces and non-trivial data contracts.
+  Let obvious local types remain inferred.
+- Keep imports organized and avoid circular dependencies.
+- Use docstrings where they clarify contracts and intent. Google-style sections
+  are appropriate when useful, but are not mandatory boilerplate.
+
+## Swift
+
+- Follow Swift naming and API conventions.
+- Use access control to keep implementation details internal to their component.
+- Model optional values and fallible operations explicitly; avoid force unwrapping
+  as a substitute for handling missing or invalid external data.
+- Make ownership and concurrency behavior clear when those concerns arise.
+- Use Swift documentation comments for public contracts where needed.
+
+## SQL
+
+- Use the selected engine's dialect and consistent query formatting.
+- Prefer descriptive aliases and qualified columns where they prevent ambiguity.
+- Make result columns and their meaning clear; avoid relying on incidental row
+  order or unexplained implicit conversions.
+- Use explicit projections for stable interfaces; `SELECT *` remains appropriate
+  for exploration or when all columns are intentionally required.
+- Keep query values separate from SQL structure using the relevant secure SQL
+  mechanisms.
+
+## Evolution
+
+Keep language-specific guidance short and grounded in actual project needs.
+Expand it when an agreed pattern or recurring issue warrants a convention.
+
+Do not introduce packages, tools, or abstractions merely to satisfy anticipated
+future language support.
+
+Follow [coauthoring_protocol.mdc](coauthoring_protocol.mdc) for implementation
+ownership, assistance, review, and scope boundaries.

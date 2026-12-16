@@ -1,0 +1,77 @@
+---
+description: Preserve consequential reasoning while task context is fresh
+alwaysApply: false
+---
+
+# Reasoning debrief
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-03T19:05:20Z
+
+## Purpose and applicability
+
+Preserve consequential reasoning that would otherwise disappear when a session
+ends or work changes hands.
+
+This rule supplements the checkpoint process in
+[coauthoring_protocol.mdc](coauthoring_protocol.mdc); it does not duplicate
+the handoff report. Coursework follows its applicable course instructions.
+
+## When to debrief
+
+At a substantive checkpoint or handoff, identify important reasoning that remains
+undocumented and capture it while context is fresh.
+
+A small, obvious change can use a brief handoff. Do not require a separate
+questionnaire or document for every edit.
+
+## What to preserve
+
+### Optional reflection prompts
+
+Use these prompts when they reveal missing reasoning or help the human explain
+the work. They are not a mandatory questionnaire or acceptance gate:
+
+1. What problem does this solve?
+2. Why this approach rather than the most obvious alternative?
+3. What assumptions does it rely on?
+4. What invariants must remain true?
+5. What fails, silently or visibly, if those conditions change?
+6. How was correct behavior verified?
+7. How would you explain the work briefly to someone unfamiliar with it?
+
+Link to existing explanations where they suffice; do not create a second set
+of answers merely to complete the list.
+Distinguish decisions actually made from later interpretations or suggestions.
+
+## Where to record it
+
+Use the authoritative location defined by
+[documentation_core.mdc](documentation_core.mdc), and link it from the checkpoint.
+For new sprint tasks, the retrospective in
+[task_documents.mdc](task_documents.mdc) is the task-level home for this reasoning
+and verification evidence; do not create a parallel debrief by default.
+When the human attempt was waived, the teaching companion required by that rule
+holds the in-depth learning narrative. Link it from the retrospective rather than
+duplicating its explanation in a separate debrief.
+
+Use [documentation_decisions.mdc](documentation_decisions.mdc) when the reasoning
+warrants an ADR. Otherwise, an existing task record or relevant code documentation
+may suffice.
+
+Do not create duplicate debrief, decision, and commit narratives.
+Commit-message requirements belong in
+[documentation_commits.mdc](documentation_commits.mdc).
+
+## Ownership and limits
+
+The agent may help articulate reasoning but must not invent rationale or claim
+that the human understands or accepts it.
+
+If an explanation cannot be reconstructed confidently, record the uncertainty
+and identify what needs clarification.
+
+Human self-review is governed by
+[documentation_review.mdc](documentation_review.mdc).
+
+A debrief does not authorize additional implementation, commits, or merges.

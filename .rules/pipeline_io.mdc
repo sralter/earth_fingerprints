@@ -1,0 +1,159 @@
+---
+description: Medallion data stages, preservation, Git exclusion, and approved synthetic fixtures
+alwaysApply: false
+---
+
+# Data and artifacts
+
+Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
+Last updated: 2026-12-02T18:30:09Z
+
+## Purpose and applicability
+
+Preserve data lineage, support audit and rollback, and keep datasets outside
+version control except for explicitly approved synthetic fixtures defined below.
+
+These rules govern project implementation. Coursework follows its applicable
+course instructions.
+
+## Source preservation and medallion stages
+
+Never modify, overwrite, or perform in-place processing on original source data.
+An explicitly designated immutable local or remote source may itself serve as
+the raw stage for read-only queries. A full copy is not required solely to query
+it. Record a stable source identity or version when available, and state any
+limits on reproducibility if immutability cannot be verified.
+
+Use a medallion-style flow:
+
+- Raw: an unchanged, preserved copy or explicitly designated immutable source.
+- Working: intermediate outputs produced from raw data or earlier working stages.
+- Final: outputs prepared for their intended consumers.
+
+Perform transformations on separate outputs. Do not overwrite an earlier stage
+when producing the next one.
+
+Retain raw data and meaningful intermediate stages needed to explain processing
+and roll back to an earlier state. This does not require persisting every
+temporary in-memory operation. Read-only queries do not require persisted
+working or final stages unless their results are deliberately retained.
+
+Use distinct run or version locations so reruns do not silently replace retained
+data. Record which inputs and processing steps produced each retained output.
+
+This architecture can use ordinary files and directories. It does not require
+a data platform, orchestration framework, or additional service.
+
+## Locations
+
+Use a Git-ignored `data/` directory for local project datasets and generated
+data artifacts.
+
+Within it, distinguish raw, working, and final stages and separate runs or
+versions where needed. Agree on the concrete layout for the component or task.
+
+Keep source datasets, data fixtures, intermediate data, final datasets, and saved
+result datasets out of source-code directories. Explicitly approved versioned
+synthetic fixtures may use a designated test-fixture location as described below.
+
+Other storage locations may be agreed when required by the component.
+The same preservation, staging, and Git rules apply there.
+
+`benchmarks/` is noncanonical and potentially legacy material, as described in
+[architecture.mdc](architecture.mdc). Its layout is not a default for new work.
+
+## Formats and data meaning
+
+Choose formats that suit each stage, its consumers, and the relevant ecosystem.
+Do not require conversion to Parquet or another format without a demonstrated need.
+
+Keep the raw stage unchanged. Write conversions to working or final outputs.
+
+Preserve information needed to interpret data, including relevant schema, CRS,
+axis order, units, scale/offset, and null or missing-value conventions.
+
+If a conversion cannot preserve required information, report the limitation and
+agree on its representation before proceeding.
+
+Clearly identify sampled, filtered, transformed, or incomplete outputs.
+
+## Provenance and rollback
+
+Retain enough lineage to identify the source, acquisition, processing steps,
+and relationships between stages.
+
+Record applicable licenses and attribution. Include versions, checksums, and
+parameters when needed to identify inputs or interpret outputs.
+
+Keep lineage proportional to the task and understandable to a future reviewer.
+A concise manifest can suffice.
+
+Rollback uses a retained earlier stage. Do not alter historical stages or relabel
+old results as though they came from a newer processing method.
+
+Agree on retention and storage costs when scoping data work. Do not silently
+delete intermediate stages to reclaim space.
+
+## Writes and failures
+
+Make destinations explicit and protect retained stages from accidental overwrite.
+
+Where interrupted writes could leave misleading artifacts, use an appropriate
+safe-write approach or clearly distinguish incomplete output.
+
+Report failed writes and partial outputs accurately. A file's existence does not
+establish that it is complete or valid.
+
+Use focused checks appropriate to the operation, such as required metadata,
+expected structure, or a small read-back when warranted.
+
+## Git and GitHub
+
+Keep project datasets outside Git and GitHub, including raw data, intermediate
+stages, final datasets, data fixtures, and saved result datasets, except for the
+explicitly approved synthetic-fixture exception below. Do not use Git LFS to
+bypass this policy.
+
+Keep `data/` ignored. Apply appropriate exclusions to any agreed alternative
+data locations before generating or acquiring data there.
+
+Version code, fixture generators, schemas, acquisition instructions, and concise
+documentation rather than datasets by default. Generated fixture files remain
+outside Git unless explicitly approved under the exception below.
+
+### Explicitly approved synthetic fixtures
+
+The human may explicitly approve an identified synthetic fixture/version for
+versioning. This policy permits requesting such approval; it does not approve
+any existing or future asset automatically. Approval of local use is distinct
+from approval to commit or upload the fixture.
+
+Record the approval, purpose, designated test-fixture location, and generator/seed
+or hand-authored provenance in the task or adjacent fixture documentation.
+Keep fixtures small and inspectable, with independently reasoned expected results.
+Do not reproduce confidential source values or sensitive source-derived statistics;
+follow [security.mdc](security.mdc) for metadata and disclosure boundaries.
+
+Keep `data/` ignored. If a designated fixture path is ignored, use a narrow,
+reviewed ignore exception as part of its scoped adoption rather than force-adding
+it or broadly exposing a data directory. New versions require approval covering
+those versions. No synthetic fixture is approved by this rules update, and
+approval does not authorize a commit or push.
+
+Ignoring a path does not remove previously tracked files or historical data.
+Identify existing tracked data for a separately agreed migration; do not delete
+it or rewrite Git history as incidental cleanup.
+
+## Cleanup
+
+Ignored or untracked status does not imply permission to delete.
+
+Do not remove or relocate retained stages, source data, or evidence without
+agreement. Temporary files created solely for the current operation may be
+cleaned up when their ownership and disposable purpose are clear.
+
+## Related rules
+
+Follow [dependencies.mdc](dependencies.mdc) for tooling and installation costs,
+[research.mdc](research.mdc) for research evidence, and
+[coauthoring_protocol.mdc](coauthoring_protocol.mdc) for scope and ownership.
