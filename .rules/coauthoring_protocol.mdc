@@ -6,7 +6,7 @@ alwaysApply: true
 # Co-authoring protocol
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-16T22:41:50Z
+Last updated: 2026-12-16T23:39:56Z
 
 ## Purpose and applicability
 
@@ -66,8 +66,9 @@ Keep the assignment small enough for the human to inspect and explain.
 Split larger objectives into assignments; agreement on the overall objective
 does not authorize implementation of every assignment.
 
-For human implementation, provide explanations and sketches rather than a
-completed solution.
+For human implementation, provide a lesson that teaches the human to write the code,
+under [task_documents.mdc](task_documents.mdc#what-a-lesson-must-do), rather than a
+summary or a completed solution.
 
 ## Phase 2: Implement with assistance available
 

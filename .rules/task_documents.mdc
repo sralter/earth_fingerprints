@@ -6,7 +6,7 @@ alwaysApply: false
 # Task documents and sprint bundles
 
 Created: 2026-12-02T18:30:09Z
-Last updated: 2026-12-16T22:41:50Z
+Last updated: 2026-12-16T23:55:09Z
 
 ## Ownership and applicability
 
@@ -28,9 +28,11 @@ For example, title `001a_contract_review.md` as `Lesson 001a — Contract review
 Use the [project plan](../docs/project_plan.md) and [backlog](../docs/sprints/backlog.md)
 for parent scope and revisit triggers. Do not introduce another tracker.
 
-Draft the full ordered bundle before its implementation. Drafting does not
-authorize implementation. Revise future tasks as accepted findings change, keeping
-historical execution evidence intact. Do not create operational packages as
+Before implementation, draft the bundle README with every lesson in order, and write
+the first lesson in full. Later lessons may stay as README entries marked `Outline`
+until the results they depend on are accepted. An outline is not a lesson: write it in
+full before its attempt begins. Drafting does not authorize implementation. Revise
+future tasks as accepted findings change, keeping historical execution evidence intact. Do not create operational packages as
 planning scaffolding.
 
 Use one feature branch per sprint bundle across planning and every lesson, under
@@ -60,100 +62,138 @@ B = bounded component; C = small isolated change. Explain substantial exceptions
 Distinguish small-fixture verification, representative trials, implementation,
 checks passed, and human acceptance.
 
-## Task/lesson structure
+## What a lesson must do
 
-Use one shared assignment, execution, and review record for the human or agent.
-The example below is a template, not an assignment or evidence of accepted work.
-Replace placeholders with actual context; omit metadata that has no relevance.
+A lesson teaches the human to write the code themselves. **The standard: with only the
+lesson, the repository, and an editor, the human can write working code and tell that
+it works, without asking an agent or searching for a missing step.**
 
-```markdown
+A document that says what will be built, why, and how it will be judged is a summary.
+Those parts are necessary but do not make a lesson. Most of a lesson is its teaching:
+concepts, worked examples, and build steps.
+
+Assume a capable programmer who is new to the libraries, data, and domain involved,
+unless the human has said otherwise. Explain each new term, function, and file format
+where it first appears. Links are for further reading; put what the human needs to
+proceed in the lesson itself.
+
+Keep each lesson to one working outcome and a few new ideas. If it needs many unfamiliar
+tools at once, split it. Do not shorten the teaching to make a large lesson fit.
+
+## Lesson structure
+
+Use one shared record for assignment, execution, and review. Every section below is
+required for a lesson that involves writing code. Replace the guidance with content.
+
+````markdown
 # Lesson 001a — Concrete outcome
 
 Created: <UTC timestamp>
 Last updated: <UTC timestamp>
 
 > **Sprint:** 001 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — assignment · **Handoff:** “Lesson 001a ready”
+> **Phase:** 1 — assignment · **Branch:** actual branch, and its merge target
 
-**Requires:** Prior accepted tasks and relevant input prerequisites.
-**Blocks:** Dependent tasks; distinguish hard gates from recommended order.
-**Parent record:** Links to overview and existing plan.
-**Reference:** Authoritative design/decision records and inspected code.
-**Working branch / merge target:** Actual branch and intended target.
-**Ownership:** Human responsibilities and explicitly delegated agent work.
+**Requires:** Accepted lessons and inputs. **Blocks:** Dependent lessons.
+**Owner:** Who writes the code, and anything explicitly delegated.
 
-## Objective
-Concrete change and expected behavior.
+## 1. What you will build
+The result in plain words, with the command you will run at the end and its output.
+State why the project needs it and where it fits in the data flow.
 
-**Done when:** Short numbered list of observable outcomes.
+## 2. Before you start
+Exact setup commands, dependencies and why each is needed, download sizes, and a check
+that proves the setup works. Show the starting file tree and the finished one.
 
-## Why this lesson exists
-Concept, current flow, and concrete reason for the change.
+## 3. Concepts
+Each new idea, explained from the beginning with a small concrete example using real
+numbers. Cover the domain (such as what a pixel value means) as well as the code.
 
-## Context walkthrough — what exists
-Relevant implementation and status; use a compact table if helpful.
+## 4. Worked examples
+Short, complete programs that run as written and show each unfamiliar library call on
+toy data. Explain them line by line and show their real output. Use a different problem
+from the assignment, so they teach the technique without giving away the answer.
 
-## Approach and alternatives
-Smallest complete approach, material tradeoffs, and unresolved decisions.
+## 5. Build it
+Numbered steps, each adding one small piece that can be run. See "Build steps" below.
 
-## Sketches
-Signatures, data shapes, or test intent; label proposals and unknowns.
+## 6. Test it
+Which tests to write and the reasoning behind each expected value, worked out by hand.
+Show one complete test as a model; describe the rest.
 
-## Subtasks (Phase 2 checklist)
-Numbered table of changes, callers, tests, and documentation.
+## 7. When it goes wrong
+Likely mistakes, what each looks like (error text or a wrong-looking result), why it
+happens, and how to find it. Include mistakes that raise no error.
 
-## Acceptance criteria
-Numbered table of behavior, failure cases, and appropriate verification.
+## 8. Done when
+Numbered acceptance criteria, each with the command or check that proves it.
 
-## Out of scope
-Specific exclusions and sibling owners where relevant.
+## 9. Check your understanding
+A few questions the human should be able to answer, with answers in collapsed blocks.
 
-## Assumptions
-Accepted decisions versus proposals, input provenance, and limitations.
+## 10. Scope and choices
+Why this approach over the alternatives, assumptions, what is left out, and links to
+decisions and further reading.
 
-**Label:** **Lesson 001a ready** — define exactly what this establishes.
-**Status / next action:** Actual progress and the human review needed.
+**Status / next action:** Actual progress and the review needed.
 
-## Lesson 001a retrospective (Phase 3 — review)
+## Retrospective (Phase 3 — review)
 **Not started.**
-```
+````
 
-Include the core sections above. Context, alternatives, and sketches may be brief
-for small tasks; state when a sketch is unnecessary. Sketches show contracts and
-intent, not production implementations pasted into a planning document. Add open
-decision or sibling-work tables only when useful. Do not copy example-specific
-dependencies, commands, branches, or approvals into a new assignment.
+Lessons without code, such as comparing sources, replace sections 4-6 with a worked
+sample of the analysis, the steps to carry it out, and how to check the conclusion.
+Say when a section does not apply and why; do not fill it with generic text.
+
+### Build steps
+
+Every step gives:
+
+1. **Goal:** what this piece does and why it comes next.
+2. **Where:** the exact file, and the function name with its signature, types, units,
+   and return value.
+3. **How:** the logic in order, in words or pseudocode, naming the library calls to use.
+   Every call is taught in sections 3 or 4, or explained here.
+4. **Check:** a command or snippet to run now, and the output to expect.
+5. **Hints:** collapsed `<details>` blocks, from a nudge to nearly the full answer.
+
+Steps must join up: following them all in order produces the finished result. Never
+hide a hard part behind "implement", "handle", or "process"; those words mark a step
+that still needs splitting or explaining.
+
+### How much code to show
+
+- Show in full: setup, configuration, boilerplate, worked examples, and one model test.
+- Give signatures, pseudocode, and hints for the logic the lesson is about.
+- Do not include the finished assignment or keep a separate solution file. The accepted
+  code is the solution, and Git history holds earlier versions.
+
+### Verify before handing over
+
+- **Do not build the assignment to test the lesson**, even in a temporary location. It
+  costs more than it is worth. Read the lesson through instead.
+- Read it as someone who was not in the conversation. For each step, ask: "Do I know
+  which file to open, what to type next, and whether it worked?" Also check that each
+  step uses only what earlier steps produced. Fix every no before calling it ready.
+- Run only the short worked examples in section 4, because the lesson shows their
+  output. Use a temporary environment outside the project, with install and download
+  costs agreed under [dependencies.mdc](dependencies.mdc).
+- For build steps, work out the expected result from known facts or the worked examples,
+  and say how. Label estimates as estimates. Never present output as real if it was not
+  run.
+
+If the human gets stuck because the lesson lacked something, that is a defect in the
+lesson. When they report it, fix the lesson or help them finish during review, as they
+prefer, and apply the correction to later lessons.
 
 Phase 1 is assignment/design, Phase 2 is authorized execution, and Phase 3 is
-verification and review. No compulsory human solo attempt is added. Respect
-existing session authorization; record it without repeatedly requesting it.
+verification and review. The human may attempt a lesson or delegate it; a lesson is
+written to the same standard either way. The walkthrough below follows delegated work
+and does not replace the lesson.
 
-## Preparation for a human implementation attempt
-
-Write the assignment so a human can begin and progress with repository/source
-references, without needing the agent to invent the missing implementation plan.
-Scale detail to unfamiliarity and ambiguity; do not replace meaningful guidance
-with repeated generic checklists. Include, where relevant:
-
-- A reading path to actual functions/types/configuration, what each contributes,
-  and which expected prerequisite files do not exist yet.
-- Concepts needed to understand representation, ownership/borrowing, control flow,
-  errors and async boundaries, explained in the context of this task.
-- A concrete recommended approach and alternatives with consequences, clearly
-  separating accepted contracts from proposals and source feasibility from runtime
-  evidence. Pin/recheck third-party APIs rather than promising an untested sketch.
-- Small partial sketches or pseudocode that expose the difficult decisions without
-  completing the assigned solution for the human.
-- A staged implementation route with independently reasoned examples, expected
-  observations, failure cases and a clear stopping point.
-- Progressive hints and common failure clues so assistance can remain assistance.
-
-Put shared contracts/fixtures in one authoritative home and link them. Future
-conditional bundles must name their unresolved entry gates; do not compensate for
-unknown feasibility by fabricating concrete implementation facts. A human attempt
-is optional; explicit agent delegation remains available under co-authoring. The
-post-delegation teaching companion below supplements this preparation rather than
-substituting for it.
+Put shared contracts/fixtures in one authoritative home. Restate what a lesson needs
+from them and link to the source. Future conditional bundles must name their unresolved
+entry gates; do not fabricate facts to cover unknown feasibility.
 
 ## Review and handoff
 
