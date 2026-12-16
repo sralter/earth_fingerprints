@@ -6,15 +6,14 @@ alwaysApply: false
 # Testing
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-09T22:58:30Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
 Use tests to establish confidence in behavior and catch meaningful regressions.
 Keep verification understandable, maintainable, and proportional to the change.
 
-These rules govern project implementation. Coursework follows its applicable
-course instructions.
+These rules govern project implementation.
 
 ## When to add tests
 

@@ -6,7 +6,7 @@ alwaysApply: false
 # Secure SQL
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -14,7 +14,6 @@ Support intentional SQL execution while protecting data, credentials, resources,
 and access boundaries.
 
 These principles apply across project languages and SQL engines.
-Coursework follows its applicable course instructions.
 
 ## Application-generated queries
 
@@ -36,8 +35,8 @@ Parameter binding does not change wildcard semantics.
 
 ## User-submitted SQL
 
-Accepting SQL is an intended engine capability. Treat it as an explicit execution
-interface with defined permissions.
+Earth Fingerprints has no interface that accepts SQL from users. If one is agreed,
+treat it as an explicit execution interface with defined permissions.
 
 Successful parsing or planning does not establish that an operation is authorized.
 

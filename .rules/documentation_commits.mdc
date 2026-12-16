@@ -6,14 +6,12 @@ alwaysApply: false
 # Commit documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-03T16:46:50Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
 Make future commits understandable to someone reviewing repository history.
 These conventions do not require revising existing commits.
-
-Coursework follows its applicable course instructions.
 
 ## Working branches
 
@@ -34,13 +32,12 @@ Merge the bundle branch into `main` only after the applicable checks pass and
 the human explicitly approves the resulting work for integration. Approval of a
 plan or permission to implement does not approve the resulting implementation.
 Keep the branch open while work or review remains. Explicitly agreed exceptions
-may use a separate planning branch, with its integration and successor recorded;
-Sprint 002's planning-to-implementation split is such a one-time transition.
+may use a separate planning branch, with its integration and successor recorded.
 Neither this convention nor passing checks authorizes automatic commits, pushes,
 merges, branch deletion, or dependent sprint implementation.
 
 Keep existing tracking choices for `AGENTS.md` and `.rules/`; these project rules
-remain versioned. Do not introduce an `sra` integration branch or ignore the rules.
+remain versioned. Do not introduce another integration branch or ignore the rules.
 Branch creation does not authorize commits, pushes, or merges. This policy does
 not prescribe a new merge strategy or authorize rewriting existing history.
 

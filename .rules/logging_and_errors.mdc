@@ -6,15 +6,14 @@ alwaysApply: false
 # Logging and errors
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
 Make application behavior understandable without excessive output.
 Distinguish successful results, empty results, partial completion, and failure.
 
-These rules govern project implementation. Coursework follows its applicable
-course instructions.
+These rules govern project implementation.
 
 ## Results and diagnostics
 

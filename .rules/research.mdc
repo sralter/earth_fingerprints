@@ -6,11 +6,11 @@ alwaysApply: false
 # Research
 
 Created: 2026-11-05T23:11:56Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
-Research supports informed choices and human understanding in Spatial System.
+Research supports informed choices and human understanding in Earth Fingerprints.
 The project develops professional engineering experience through a portfolio
 piece: correctness, maintainability, clear reasoning, and honest reporting matter.
 
@@ -20,8 +20,6 @@ rationale and focused verification; costly or difficult-to-reverse choices deser
 closer investigation. Thoroughness should serve the decision rather than become
 ceremony. A routine change does not require a research report, competitive
 analysis, or benchmark.
-
-Coursework follows its applicable course instructions.
 
 ## Start with a useful question
 

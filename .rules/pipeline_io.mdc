@@ -6,15 +6,14 @@ alwaysApply: false
 # Data and artifacts
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
 Preserve data lineage, support audit and rollback, and keep datasets outside
 version control except for explicitly approved synthetic fixtures defined below.
 
-These rules govern project implementation. Coursework follows its applicable
-course instructions.
+These rules govern project implementation.
 
 ## Source preservation and medallion stages
 
@@ -58,9 +57,6 @@ synthetic fixtures may use a designated test-fixture location as described below
 
 Other storage locations may be agreed when required by the component.
 The same preservation, staging, and Git rules apply there.
-
-`benchmarks/` is noncanonical and potentially legacy material, as described in
-[architecture.mdc](architecture.mdc). Its layout is not a default for new work.
 
 ## Formats and data meaning
 

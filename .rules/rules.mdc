@@ -1,12 +1,12 @@
 ---
-description: Spatial System rule index and applicability
+description: Earth Fingerprints rule index and applicability
 alwaysApply: true
 ---
 
 # Project rules index
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-16T22:41:50Z
 
 Use this index to select guidance for the current task.
 Read the baseline rules, then the relevant topic-specific rules before acting.
@@ -19,7 +19,7 @@ The root [AGENTS.md](../AGENTS.md) provides entry and discovery instructions.
 | Rule | Responsibility |
 |---|---|
 | [coauthoring_protocol.mdc](coauthoring_protocol.mdc) | Ownership, bounded assignments, assistance, agent tools, and handoffs. |
-| [architecture.mdc](architecture.mdc) | Project direction, component boundaries, coursework, and noncanonical material. |
+| [architecture.mdc](architecture.mdc) | Project direction, data contracts, component boundaries, and expected layout. |
 | [security.mdc](security.mdc) | Shared security principles, secrets, trust, and permissions. |
 | [documentation_core.mdc](documentation_core.mdc) | Documentation audience, authoritative locations, accuracy, and freshness. |
 
@@ -65,8 +65,8 @@ is not assumed to be discovered automatically.
 Language-specific sections apply to the relevant language and capability.
 Do not introduce tooling or infrastructure merely because a rule describes it.
 
-Coursework follows its applicable course instructions, as routed by the root
-AGENTS.md. Project rules do not replace course teaching workflows.
+These rules were adapted from another project. `Created` timestamps marked "first
+recorded addition in Git" refer to that project's history.
 
 Keep this index synchronized with the rule files.
 Detailed requirements belong in their authoritative documents, not this index.

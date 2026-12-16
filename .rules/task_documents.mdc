@@ -6,7 +6,7 @@ alwaysApply: false
 # Task documents and sprint bundles
 
 Created: 2026-12-02T18:30:09Z
-Last updated: 2026-12-09T19:39:23Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Ownership and applicability
 
@@ -14,16 +14,8 @@ This rule owns the structure of new project sprint bundles and task records.
 Implementation ownership, authorization, and the three collaboration phases remain
 governed by [coauthoring_protocol.mdc](coauthoring_protocol.mdc). Human implementation
 is the default; explicit delegation permits agent implementation within that task.
-Coursework follows its own applicable AGENTS.md and syllabus.
 
-Adapted from the supplied `sra/task_documents.mdc` on 2026-12-02. The supplied rules
-are reference material from another project, not an additional source of active
-policy. Their Census requirements, paths, tooling, protected-document policy, and
-integration branch do not apply here.
-
-Use this format for new bundles starting with sprint 002. Preserve the existing
-Sprint 1 record, its identifiers, and historical evidence; do not reformat it under
-this rule. This rule does not authorize creating the proposed future bundles.
+Number bundles from 001. This rule does not authorize creating or implementing bundles.
 
 ## Location and identity
 
@@ -31,13 +23,10 @@ Use `docs/sprints/<three-digit sequence>_<snake_case_name>/`, a `README.md` over
 and `<bundle-number><lowercase-letter>_<snake_case_name>.md` task files. Use the
 next unused sprint sequence; preserve assigned numbers and letters in revisions.
 Keep full zero-padded IDs in headings, filenames, dependencies, and handoff labels.
-For example, title `002a_contract_review.md` as `Lesson 002a — Contract review`.
+For example, title `001a_contract_review.md` as `Lesson 001a — Contract review`.
 
-Use the existing sprint plan and [backlog](../docs/sprints/backlog.md) for parent scope
-and revisit triggers. Do not introduce another tracker. When a bundle is scoped,
-include a narrow ignore exception for its intended documents if necessary;
-`docs/sprints/*` is currently ignored except for named existing records. Do not broadly
-expose local artifacts or force-add ignored files as a shortcut.
+Use the [project plan](../docs/project_plan.md) and [backlog](../docs/sprints/backlog.md)
+for parent scope and revisit triggers. Do not introduce another tracker.
 
 Draft the full ordered bundle before its implementation. Drafting does not
 authorize implementation. Revise future tasks as accepted findings change, keeping
@@ -78,13 +67,13 @@ The example below is a template, not an assignment or evidence of accepted work.
 Replace placeholders with actual context; omit metadata that has no relevance.
 
 ```markdown
-# Lesson 002a — Concrete outcome
+# Lesson 001a — Concrete outcome
 
 Created: <UTC timestamp>
-Last updated: 2026-12-09T19:39:23Z
+Last updated: <UTC timestamp>
 
-> **Sprint:** 002 · **Workstream:** [Bundle](README.md) · **Tier:** B
-> **Phase:** 1 — assignment · **Handoff:** “Lesson 002a ready”
+> **Sprint:** 001 · **Workstream:** [Bundle](README.md) · **Tier:** B
+> **Phase:** 1 — assignment · **Handoff:** “Lesson 001a ready”
 
 **Requires:** Prior accepted tasks and relevant input prerequisites.
 **Blocks:** Dependent tasks; distinguish hard gates from recommended order.
@@ -122,10 +111,10 @@ Specific exclusions and sibling owners where relevant.
 ## Assumptions
 Accepted decisions versus proposals, input provenance, and limitations.
 
-**Label:** **Lesson 002a ready** — define exactly what this establishes.
+**Label:** **Lesson 001a ready** — define exactly what this establishes.
 **Status / next action:** Actual progress and the human review needed.
 
-## Lesson 002a retrospective (Phase 3 — review)
+## Lesson 001a retrospective (Phase 3 — review)
 **Not started.**
 ```
 
@@ -164,7 +153,7 @@ conditional bundles must name their unresolved entry gates; do not compensate fo
 unknown feasibility by fabricating concrete implementation facts. A human attempt
 is optional; explicit agent delegation remains available under co-authoring. The
 post-delegation teaching companion below supplements this preparation rather than
-substituting for it. These project instructions do not change coursework rules.
+substituting for it.
 
 ## Review and handoff
 
@@ -211,13 +200,13 @@ When the human waives their implementation attempt and delegates a task to the
 agent, deliver an in-depth teaching companion alongside the completed task:
 `<task-id>_walkthrough.md` in the same bundle. Link it from the task retrospective
 and bundle overview. It shares the task identity and branch; it is not another
-assignment. Include it in the scoped document ignore exceptions when needed.
+assignment.
 Do not create empty walkthroughs before execution. Apply this to the current
 delegated task and future work; unrelated historical backfills need their own scope.
 
 Write as a teacher for the human's current experience, not as a terse change log.
-For a Rust beginner, explain unfamiliar syntax, types, ownership/borrowing, error
-handling, and async/runtime behavior as they actually occur in the code. Include:
+Explain unfamiliar syntax, types, remote-sensing and geospatial concepts, error
+handling, and runtime behavior as they actually occur in the code. Include:
 
 - Purpose, the original problem, and the observable before/after outcome.
 - A map of relevant files and the input-to-output/control flow.

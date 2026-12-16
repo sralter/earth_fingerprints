@@ -6,7 +6,7 @@ alwaysApply: false
 # Human review and acceptance
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -15,7 +15,6 @@ the work in their own words, including its role in the project and relevant
 limitations.
 
 This rule complements [coauthoring_protocol.mdc](coauthoring_protocol.mdc).
-Coursework follows its applicable course instructions.
 
 ## Understanding over memorization
 

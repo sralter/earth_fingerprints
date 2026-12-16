@@ -6,11 +6,10 @@ alwaysApply: false
 # Safe Python execution and I/O
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 Apply these practices to project Python code using the capabilities below.
 Shared security requirements are defined in [security.mdc](security.mdc).
-Coursework follows its applicable course instructions.
 
 ## External programs
 

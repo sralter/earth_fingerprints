@@ -6,11 +6,10 @@ alwaysApply: false
 # Input, network, and cryptographic safeguards
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 Apply the relevant sections when project code introduces these capabilities.
 Shared security requirements are defined in [security.mdc](security.mdc).
-Coursework follows its applicable course instructions.
 
 ## Input handling
 

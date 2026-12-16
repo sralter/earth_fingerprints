@@ -6,7 +6,7 @@ alwaysApply: true
 # Documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T19:54:54Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -16,8 +16,7 @@ the human returning to the project, or a portfolio reviewer.
 Explain purpose, important reasoning, assumptions, limitations, and relevant
 verification. Scale detail to the significance and ambiguity of the change.
 
-These rules govern project documentation. Coursework follows its applicable
-course instructions.
+These rules govern project documentation.
 
 ## One authoritative home
 

@@ -6,15 +6,14 @@ alwaysApply: true
 # Security
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
 Build security into the capabilities being implemented.
 Use safeguards proportional to the data, access, and consequences involved.
 
-These principles apply across project languages. Coursework follows its
-applicable course instructions.
+These principles apply across project languages.
 
 ## Secrets and configuration
 
@@ -32,7 +31,7 @@ variable name, or in-process scrubber does not establish isolation.
 Keep non-secret configuration explicit and consistently loaded within each
 component. Avoid duplicating settings and defaults across unrelated locations.
 
-Do not impose one language's configuration framework on the entire monorepo
+Do not impose one language's configuration framework on the entire repository
 or introduce a secret-management service before an agreed need exists.
 
 ## Sensitive inputs and derived information

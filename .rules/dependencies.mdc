@@ -6,7 +6,7 @@ alwaysApply: false
 # Dependencies
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-03T16:46:50Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -17,8 +17,7 @@ Keep actual package declarations and versions in the appropriate manifests
 and tool configuration, rather than maintaining a duplicate inventory here.
 
 This rule covers project libraries, development tools, native prerequisites,
-database extensions, and environments. Coursework follows its applicable
-course instructions.
+database extensions, and environments.
 
 ## When to introduce a dependency
 
@@ -43,14 +42,15 @@ Do not require a separate document for every package or every transitive depende
 - Use root-level `mise.toml` for shared development-tool versions and configuration.
 - Use uv for Python dependency and environment management.
 - Use Cargo for Rust package dependencies.
-- Use Swift Package Manager for Swift package dependencies where applicable.
+- Use the web app's declared JavaScript package manager for TypeScript dependencies,
+  chosen when the app is scoped.
 - Manage SQL-related dependencies through the selected engine, extension mechanism,
   or host-language package manager.
 
 Mise complements language package managers; it does not replace their manifests
 and dependency resolution.
 
-Use the relevant component's configuration. A monorepo does not automatically
+Use the relevant component's configuration. A repository does not automatically
 require one shared environment or workspace for every component.
 
 Introduce another package manager or environment system only for a demonstrated
@@ -81,9 +81,8 @@ installation and its effects. Do not request the same authorization twice.
 
 Keep setup storage proportionate: reuse suitable caches, select needed features,
 and avoid redundant environments, duplicate build trees, or unnecessary generated
-data. For the current local Rust engine setup, retain the agreed 12 GiB free-disk
-starting allowance and the task's cache/build limits. This is disk space, not RAM;
-do not treat extra available space as a reason to expand the task or its budgets.
+data. Agree on a download and disk limit per dataset
+or setup task; extra available space is not a reason to expand the task.
 Retained evidence and existing artifacts still require agreement before cleanup.
 
 If the resolved dependency set or installation costs materially exceed the agreed

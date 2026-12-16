@@ -6,7 +6,7 @@ alwaysApply: false
 # Decision documentation
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## When to write an ADR
 
@@ -21,9 +21,9 @@ code documentation. An ADR is not required for every code change.
 
 Use one Markdown file per decision under `docs/decisions/`.
 
-Continue the existing sequence using filenames such as
-`0002-short-decision-title.md`. Use at least four digits, expanding naturally
-when needed. Do not renumber existing records.
+Number records from 001 with filenames such as
+`002-short-decision-title.md`. Use three digits, expanding naturally when needed.
+Do not renumber existing records.
 
 Link to research, task records, code, and related decisions rather than copying
 their contents. Follow [documentation_core.mdc](documentation_core.mdc) for

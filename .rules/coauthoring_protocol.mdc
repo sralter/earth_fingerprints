@@ -6,7 +6,7 @@ alwaysApply: true
 # Co-authoring protocol
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-02T18:30:09Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -14,9 +14,7 @@ Human understanding is a project deliverable. The human must be able to explain
 the implementation, its architectural role, decisions, assumptions, limitations,
 and verification to other people.
 
-This protocol governs Spatial System project work. Coursework follows its
-applicable course AGENTS.md; this document does not prescribe course teaching,
-lesson numbering, or student progress.
+This protocol governs Earth Fingerprints project work.
 
 ## Agent tools
 
@@ -52,7 +50,7 @@ When ownership is ambiguous, clarify before editing.
 
 For new sprint bundles and task records, use
 [task_documents.mdc](task_documents.mdc) for structure, identifiers, and
-retrospectives. Its project lesson format does not govern coursework.
+retrospectives.
 
 Before implementation, establish:
 

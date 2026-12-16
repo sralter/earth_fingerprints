@@ -6,7 +6,7 @@ alwaysApply: false
 # Coding conventions
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-12-09T22:58:30Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose and applicability
 
@@ -14,8 +14,7 @@ Write professional, maintainable code that the human can understand, explain,
 and defend. Prefer clear, idiomatic solutions with complexity proportional
 to the task.
 
-These conventions govern project implementation. Coursework follows its
-applicable course instructions.
+These conventions govern project implementation.
 
 ## Readability and understanding
 

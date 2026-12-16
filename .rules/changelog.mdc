@@ -6,7 +6,7 @@ alwaysApply: false
 # Changelog
 
 Created: 2026-11-04T21:45:23Z (first recorded addition in Git)
-Last updated: 2026-11-10T15:55:25Z
+Last updated: 2026-12-16T22:41:50Z
 
 ## Purpose
 
@@ -14,7 +14,6 @@ Maintain a concise project change history in the root `CHANGELOG.md`.
 Help readers understand what meaningfully changed and its practical effect.
 
 The changelog is not a daily activity log, task tracker, or copy of Git history.
-Coursework follows its applicable course instructions.
 
 ## When to add an entry
 
