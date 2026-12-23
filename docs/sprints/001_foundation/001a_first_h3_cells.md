@@ -1,7 +1,7 @@
 # Lesson 001a — Describe any place as an H3 cell
 
 Created: 2026-12-17T00:00:28Z
-Last updated: 2026-12-17T00:00:28Z
+Last updated: 2026-12-21T00:00:00Z
 
 > **Sprint:** 001 · **Workstream:** [Foundation](README.md) · **Tier:** C
 > **Phase:** 1 — assignment · **Branch:** `feature/001-foundation`, merging to `main`
@@ -15,7 +15,7 @@ A command that takes a latitude and longitude and describes the grid cell there.
 Nairobi:
 
 ```console
-$ uv run earth-fingerprints -1.2921 36.8219
+$ uv run earth-fingerprints cell --lat -1.2921 --lng 36.8219
 cell        857a6e43fffffff
 number      601132574533746687
 centre      -1.2281, 36.8645
@@ -30,6 +30,9 @@ program and has not been run.
 Every fingerprint in this project belongs to one of these cells. The functions behind
 this command are the first piece of the grid, and 001b uses them to cover a country.
 
+`cell` is the name of the command. 001b adds a second command beside it, so the program
+uses named commands from the start.
+
 You will write three functions, one small data class, the command, and tests.
 
 ## 2. Before you start
@@ -42,27 +45,29 @@ Run everything from the repository root.
 git status -sb
 ```
 
-**Add two packages.** The download is about 3 MB.
+**Add three packages.** Installed, they take about 20 MB.
 
 ```bash
-uv add h3
+uv add h3 typer
 uv add --dev pytest
 ```
 
 - `h3` turns coordinates into cells. The program needs it to run.
+- `typer` builds the command line from ordinary Python functions. It brings `rich`
+  (coloured terminal output) and `pydantic` (checks input values) with it.
 - `pytest` runs tests. `--dev` marks it as needed only while developing.
 
-`uv` records both in `pyproject.toml` and the exact versions in `uv.lock`. This lesson
-was written with h3 4.5.1, pytest 9.2.0, and Python 3.13.
+`uv` records them in `pyproject.toml` and the exact versions in `uv.lock`. This lesson
+was written with h3 4.5.1, typer 0.29.5, pytest 9.2.0, and Python 3.13.
 
 **Point the command at a new file.** In `pyproject.toml`, change the script line to:
 
 ```toml
 [project.scripts]
-earth-fingerprints = "earth_fingerprints.cli:main"
+earth-fingerprints = "earth_fingerprints.cli:app"
 ```
 
-This means "when someone types `earth-fingerprints`, call `main` in `cli.py`". Then
+This means "when someone types `earth-fingerprints`, run `app` in `cli.py`". Then
 delete everything in `src/earth_fingerprints/__init__.py` and leave the empty file. It
 marks the folder as a Python package.
 
@@ -276,11 +281,16 @@ False
 
 ### Example 5: a data class and a command
 
-This one converts temperatures. Your command has the same shape.
+This one converts temperatures. Your command has the same shape. Save it as
+`convert.py`, outside the repository like the others.
 
 ```python
-import argparse
 from dataclasses import dataclass
+from typing import Annotated
+
+import typer
+
+app = typer.Typer()
 
 
 @dataclass(frozen=True)
@@ -295,42 +305,72 @@ def convert(celsius: float) -> Reading:
     return Reading(celsius=celsius, fahrenheit=celsius * 9 / 5 + 32)
 
 
+@app.callback()
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Convert a temperature.")
-    parser.add_argument("celsius", type=float, help="temperature in °C")
-    args = parser.parse_args()
+    """Temperature tools."""
 
+
+@app.command()
+def fahrenheit(
+    celsius: Annotated[float, typer.Option(help="temperature in °C")],
+) -> None:
+    """Convert a temperature to °F."""
     try:
-        reading = convert(args.celsius)
+        reading = convert(celsius)
     except ValueError as error:
-        parser.error(str(error))
+        raise typer.BadParameter(str(error), param_hint="--celsius")
 
     print(f"{reading.celsius:.1f} °C is {reading.fahrenheit:.1f} °F")
 
 
 if __name__ == "__main__":
-    main()
+    app()
 ```
 
 ```console
-$ python convert.py 20
+$ uv run python convert.py fahrenheit --celsius 20
 20.0 °C is 68.0 °F
-$ python convert.py -40
+$ uv run python convert.py fahrenheit --celsius -40
 -40.0 °C is -40.0 °F
-$ python convert.py -300
-usage: convert.py [-h] celsius
-convert.py: error: celsius must be at least -273.15, got -300.0
+$ uv run python convert.py fahrenheit --celsius -300
+Usage: convert.py fahrenheit [OPTIONS]
+Try 'convert.py fahrenheit --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Invalid value for --celsius: celsius must be at least -273.15, got -300.0    │
+╰──────────────────────────────────────────────────────────────────────────────╯
+$ uv run python convert.py fahrenheit
+Usage: convert.py fahrenheit [OPTIONS]
+Try 'convert.py fahrenheit --help' for help.
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ Missing option '--celsius'.                                                  │
+╰──────────────────────────────────────────────────────────────────────────────╯
 ```
+
+`uv run python convert.py --help` lists the commands, and
+`uv run python convert.py fahrenheit --help` lists that command's options. Typer writes
+both pages from the docstrings and `help` texts.
 
 - `@dataclass` writes the repetitive parts of a class for you. List the fields and their
   types, then create one with `Reading(celsius=..., fahrenheit=...)` and read
   `reading.celsius`. `frozen=True` stops anyone changing it later.
 - `convert` does the work and knows nothing about the terminal, so it is easy to test.
   `raise ValueError(...)` stops it with a message when the input makes no sense.
-- `ArgumentParser` reads what was typed. `add_argument("celsius", type=float)` takes one
-  required value and turns it into a number. Negative numbers work.
-- `try` / `except` catches the error, and `parser.error` prints a short message and exits
-  instead of showing a long traceback.
+- `app = typer.Typer()` creates the program. `@app.command()` turns the function below it
+  into a command named after the function, here `fahrenheit`.
+- `@app.callback()` gives the program itself a description. It also makes Typer always
+  expect a command name. Without it, a program with only one command runs that command
+  directly, and adding a second command later would change how the first one is typed.
+- Each parameter becomes something the user types. Its type hint, `float`, makes Typer
+  turn the text into a number, and refuse text that isn't one.
+- `Annotated[float, typer.Option(help=...)]` adds details to the type. `typer.Option`
+  makes it a named option, typed `--celsius -40`, rather than a bare value. That matters
+  for negative numbers: Typer reads a bare `-40` as an unknown option called `-4`, and
+  fails.
+- An option without a default is required, which is why the last run fails.
+- `try` / `except` catches the error. `raise typer.BadParameter(...)` prints a short
+  message naming the option and exits instead of showing a long traceback.
+  `param_hint` says which option to name.
+- `app()` at the end runs the program when the file is run directly.
 
 ### Example 6: tests
 
@@ -544,36 +584,56 @@ return CellSummary(
 ```python
 """Command line for Earth Fingerprints."""
 
-import argparse
+from typing import Annotated
+
+import typer
 
 from earth_fingerprints.grid import cell_at, describe_cell
 
+app = typer.Typer()
 
+
+@app.callback()
 def main() -> None:
+    """Earth Fingerprints tools."""
+
+
+@app.command()
+def cell(
+    lat: Annotated[float, typer.Option(help="latitude in degrees, -90 to 90")],
+    lng: Annotated[float, typer.Option(help="longitude in degrees, -180 to 180")],
+) -> None:
     """Describe the H3 cell at a latitude and longitude."""
 ```
 
-**How:** follow `main` in Example 5.
+The parameters are given in full because they set what you type. The callback is
+copied from Example 5: it keeps `cell` a named command, so 001b can add another.
 
-1. Create the parser with a short description.
-2. Add two arguments, `lat` then `lng`, both `type=float`, each with a `help` text.
-3. Parse them. Inside `try`, call `cell_at` with both values. On `ValueError`, pass the
-   message to `parser.error`.
-4. Call `describe_cell` on the result.
-5. Print the six lines from section 1: the centre with 4 decimals, the area with 2.
+**How:** follow `fahrenheit` in Example 5.
+
+1. Inside `try`, call `cell_at` with `lat` and `lng`, and keep the ID in a variable.
+2. On `ValueError`, raise `typer.BadParameter` with the message. Leave out `param_hint`:
+   your message already says whether latitude or longitude was wrong.
+3. Call `describe_cell` on the ID.
+4. Print the six lines from section 1: the centre with 4 decimals, the area with 2.
+
+Don't name the ID variable `cell`. That is already the name of the function you are
+inside, and reusing it makes the code confusing to read.
 
 You don't need the `if __name__ == "__main__":` lines from the example, because
-`pyproject.toml` already names `main`.
+`pyproject.toml` already names `app`.
 
 **Check:**
 
 ```bash
-uv run earth-fingerprints -1.2921 36.8219
-uv run earth-fingerprints 95 10
+uv run earth-fingerprints cell --lat -1.2921 --lng 36.8219
+uv run earth-fingerprints cell --lat 95 --lng 10
+uv run earth-fingerprints cell --help
 ```
 
-The first should match section 1. The second should print a usage line, then your
-latitude message, with no traceback.
+The first should match section 1. The second should print a usage line, then a box
+holding `Invalid value:` and your latitude message, with no traceback. The third lists
+`--lat` and `--lng` with your help texts.
 
 <details><summary>Hint 1: lining up the labels</summary>
 
@@ -587,15 +647,15 @@ latitude message, with no traceback.
 
 </details>
 
-<details><summary>Hint 3: the middle of main</summary>
+<details><summary>Hint 3: the middle of the command</summary>
 
 ```python
 try:
-    cell = cell_at(args.lat, args.lng)
+    cell_id = cell_at(lat, lng)
 except ValueError as error:
-    parser.error(str(error))
+    raise typer.BadParameter(str(error))
 
-summary = describe_cell(cell)
+summary = describe_cell(cell_id)
 print(f"area        {summary.area_km2:.2f} km²")
 ```
 
@@ -667,9 +727,12 @@ because H3's own error doesn't contain the word "latitude". Put the check back.
 | What you see | Why | Fix |
 |---|---|---|
 | `ModuleNotFoundError: No module named 'h3'` | Python ran outside the project | Put `uv run` in front, from the repository root |
-| `ModuleNotFoundError` or `ImportError` naming `earth_fingerprints.cli` or `main` | `cli.py` is missing or has no `main`, or the script line is mistyped | Compare with section 2 |
+| `ModuleNotFoundError` or `ImportError` naming `earth_fingerprints.cli` or `app` | `cli.py` is missing or has no `app`, or the script line is mistyped | Compare with section 2 |
 | `Unknown unit: km2` | H3 spells it `km^2` | `unit="km^2"` |
-| `must be real number, not str` | The coordinates are still text | Add `type=float` to both arguments |
+| `No such option: -1` | A coordinate was typed without its option name, as in `cell -1.2921 36.8219` | Type `--lat` and `--lng` before the numbers |
+| `Missing option '--lng'` (or `'--lat'`) | Only one coordinate was given | Give both |
+| `No such option: --lat` | The command name is missing, as in `earth-fingerprints --lat ...` | Put `cell` first |
+| `must be real number, not str` | A parameter has no `float` type hint, so it stayed text | Write `Annotated[float, ...]` for both |
 | `TypeError` about missing arguments for `CellSummary` | A field wasn't filled in | All seven are required |
 
 ### Without an error
@@ -689,8 +752,8 @@ These matter more, because nothing tells you.
 
 | # | Result | Proof |
 |---|---|---|
-| 1 | The command describes a cell | `uv run earth-fingerprints -1.2921 36.8219` matches section 1 |
-| 2 | Impossible coordinates are refused clearly | `uv run earth-fingerprints 95 10` shows your message and no traceback |
+| 1 | The command describes a cell | `uv run earth-fingerprints cell --lat -1.2921 --lng 36.8219` matches section 1 |
+| 2 | Impossible coordinates are refused clearly | `uv run earth-fingerprints cell --lat 95 --lng 10` shows your message and no traceback |
 | 3 | Pentagons are handled | The neighbour count test passes |
 | 4 | All tests pass, and you saw one fail | `uv run pytest`, then the experiment in section 6 |
 | 5 | You can answer section 9 | In your own words |
@@ -741,6 +804,12 @@ points to another cell or to none.
 ## 10. Scope and choices
 
 - **Why a command?** It is a quick way to inspect a cell while building later layers.
+- **Why Typer?** It builds the command line from type hints and writes the help pages,
+  so later commands stay short. The cost is a dependency, plus `rich` and `pydantic`.
+  The standard library's `argparse` would also work.
+- **Why `--lat` and `--lng`, not two bare values?** Typer reads a bare negative number
+  as an option, so every southern or western place would fail. Named options also make
+  swapped coordinates harder to type by accident.
 - **Why text IDs in functions and numbers in tables?** H3's Python functions use text by
   default, and text is easier to read while debugging.
 - **Left out:** deciding what is land (001b), covering the world (001c), and saving
@@ -749,7 +818,8 @@ points to another cell or to none.
 - **Further reading, not needed here:** [H3 documentation](https://h3geo.org/docs/).
 
 **What was run:** the worked examples and the H3 values quoted in steps and tests, on
-2026-12-16 with h3 4.5.1, pytest 9.2.0, and Python 3.13.18 on an Apple M2. The
+2026-12-16 with h3 4.5.1, pytest 9.2.0, and Python 3.13.18 on an Apple M2. Example 5
+was rewritten for Typer and rerun on 2026-12-21 with typer 0.29.5, along with Example 6. The
 assignment, its setup commands, and its tests were not run.
 
 **Status / next action:** Ready to attempt.
